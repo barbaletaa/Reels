@@ -60,7 +60,9 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0;font-weight:800;lett
 .meta dt{color:var(--mute)}.meta dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .warn{color:var(--warn);font-weight:700}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.go{background:var(--ac);color:#fff;border-color:var(--ac);flex:1;white-space:nowrap}
+.go{background:var(--ac);color:#fff;border-color:var(--ac);flex:1 1 auto;white-space:nowrap}
+.act button{padding:0 11px}.act{flex-wrap:nowrap}.act .go{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.alerts:empty{display:none}
 .empty{padding:48px 20px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
 .ov{position:fixed;inset:0;background:rgba(10,10,14,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:9}
 .ov[hidden]{display:none}
@@ -77,7 +79,10 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0;font-weight:800;lett
 @media(max-width:600px){.stat{padding:10px 12px}.stat b{font-size:24px}.two{grid-template-columns:1fr}.add{margin-left:0;width:100%}.tabrow .tabs{flex:1 1 auto}.tabs button{flex:1 0 auto;padding:0 14px;font-size:17px}.newp{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.report{background:var(--soft);border-radius:18px;padding:16px 18px;margin:18px 0;display:grid;gap:14px}
+.report{background:var(--soft);border-radius:14px;padding:10px 14px;margin:12px 0;display:grid;gap:12px}
+.rmini{display:grid;gap:6px;width:100%;text-align:left;background:none;border:0;padding:2px 0;min-height:36px;font-weight:600;font-size:14px;border-radius:8px}
+.rmini .rl{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.rmini .rl>span:last-child{color:var(--mute);font-weight:600;font-size:13px;flex:none}
+.bar3{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar3 i{display:block;height:100%;background:var(--ac)}
 .rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .rhead h2{margin:0;font-size:20px}
 .mon{display:flex;align-items:center;gap:6px}.mon button{min-height:40px;padding:0 14px}.mon b{min-width:128px;text-align:center}
@@ -143,6 +148,7 @@ const mb=n=>(n/1048576).toFixed(n<1048576?1:0)+' МБ';
 let S={items:[],plan:{},start:{},projects:DEFP.slice()};try{const c=JSON.parse(localStorage.getItem('reels-cache'));if(c&&Array.isArray(c.items))S={items:c.items,plan:c.plan||{},start:c.start||{},projects:Array.isArray(c.projects)&&c.projects.length?c.projects:DEFP.slice()}}catch(e){}
 let KEY='';try{KEY=localStorage.getItem('reels-key')||''}catch(e){}
 let Q=[];try{Q=JSON.parse(localStorage.getItem('reels-queue'))||[]}catch(e){}
+let repOpen=false;try{repOpen=localStorage.getItem('reels-rep')==='1'}catch(e){}
 let tab='taya',filter='active',query='',editId=null,draft=null,busy=false,month='',uploading=0;
 try{tab=localStorage.getItem('reels-tab')||'taya'}catch(e){}
 const live=()=>{const l=S.projects.filter(p=>!p.archived);return l.length?l:S.projects};
@@ -169,8 +175,8 @@ const shotDay=i=>i.shoot||logDay(i,/^Отснято/)||updDay(i)||created(i);
 document.body.insertAdjacentHTML('afterbegin',`<div class="wrap">
 <header><h1>Ролики</h1><span class="st" id="st"></span></header>
 <div class="tabrow"><div class="tabs" role="tablist" id="tabs"></div><button class="newp" data-a="newproj">+ Проект</button></div>
-<div class="alerts" id="alerts"></div>
 <section class="report" id="report"></section>
+<div class="alerts" id="alerts"></div>
 <div class="stats" id="stats"></div>
 <div class="bar"><h2 class="lh" id="lh"></h2><button class="add" data-a="new">+ Новый ролик</button></div>
 <div class="bar"><input class="search" id="q" type="search" placeholder="Поиск: название, сценарий, видеограф…" autocomplete="off"></div>
@@ -330,10 +336,10 @@ function report(all){
   const pub=all.filter(i=>i.stage===6&&inM(pubDay(i))).length,shot=all.filter(i=>i.stage>=2&&inM(shotDay(i))).length,scn=all.filter(i=>inM(created(i)||updDay(i))).length;
   const plan=+(S.plan&&S.plan[tab])||0,pct=plan?Math.min(100,Math.round(pub/plan*100)):0,cur=month>=curPeriod(tab);
   const note=!plan?'Задай план, чтобы видеть прогресс':pub>=plan?(pub>plan?`План выполнен, сверх плана: ${pub-plan}`:'План выполнен'):`${cur?'Осталось выложить':'Не хватило до плана'}: ${plan-pub}`;
-  $('#report').innerHTML=`<div class="rhead"><h2>Отчёт за период</h2><div class="mon"><button type="button" data-a="mprev" aria-label="Предыдущий месяц">‹</button><b>${P.label}</b><button type="button" data-a="mnext" aria-label="Следующий месяц">›</button></div></div>
-<div class="prog"><div class="pline"><span class="big">${pub}<small> ${plan?'из '+plan+' выложено':'выложено'}</small></span><button type="button" class="mini" data-a="plan">${plan?'План: '+plan:'Задать план'} · с ${startDay(tab)}-го · настройки</button></div>
-${plan?`<div class="bar2" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}<span class="pnote">${note}</span></div>
-<div class="rnums"><div><b>${scn}</b><span>Новых сценариев</span></div><div><b>${shot}</b><span>Отснято</span></div><div><b>${pub}</b><span>Выложено</span></div></div>`;
+  const sum=`<button type="button" class="rmini" data-a="rtoggle" aria-expanded="${repOpen}"><span class="rl"><span>${P.label} · выложено ${pub}${plan?' из '+plan:''}</span><span>${repOpen?'Скрыть':'Подробнее'}</span></span>${plan?`<span class="bar3"><i style="width:${pct}%"></i></span>`:''}</button>`;
+  $('#report').innerHTML=sum+(repOpen?`<div class="rhead"><div class="mon"><button type="button" data-a="mprev" aria-label="Предыдущий период">‹</button><b>${P.label}</b><button type="button" data-a="mnext" aria-label="Следующий период">›</button></div><button type="button" class="mini" data-a="plan">${plan?'План: '+plan:'Задать план'} · настройки</button></div>
+<span class="pnote">${note}</span>
+<div class="rnums"><div><b>${scn}</b><span>Новых сценариев</span></div><div><b>${shot}</b><span>Отснято</span></div><div><b>${pub}</b><span>Выложено</span></div></div>`:'');
 }
 function render(){
   document.body.style.setProperty('--ac',pcolor(tab));
@@ -364,7 +370,7 @@ ${i.stage>=3||i.editor?`<dt>Монтаж</dt><dd>${esc(i.editor)||'—'}</dd>`:'
 ${i.pub?`<dt>${i.stage===6?'Выложено':'Выкладка'}</dt><dd>${fmt(i.pub)}${okUrl(i.url)?` · <a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">пост</a>`:''}</dd>`:''}
 ${nf?`<dt>Файлы</dt><dd>${nf}</dd>`:''}
 </dl>
-<div class="act">${i.stage<6?`<button class="go" data-a="next" data-id="${i.id}">${NEXT[i.stage]} →</button>`:''}${i.stage===1?`<button data-a="move" data-id="${i.id}">Перенести</button>`:''}${i.scn?`<button data-a="read" data-id="${i.id}">Сценарий</button>`:''}<button data-a="edit" data-id="${i.id}">Открыть</button></div>
+<div class="act">${i.stage<6?`<button class="go" data-a="next" data-id="${i.id}">${NEXT[i.stage]}</button>`:''}${i.stage===1?`<button data-a="move" data-id="${i.id}">Перенести</button>`:''}<button data-a="edit" data-id="${i.id}">Открыть</button></div>
 </article>`}).join(''):`<div class="empty">${qq?'Ничего не нашлось.':'Здесь пока пусто.<br>Нажми «+ Новый ролик», чтобы записать сценарий.'}</div>`;
 }
 
@@ -466,6 +472,7 @@ document.addEventListener('click',e=>{
   else if(a==='move')openMove(id);
   else if(a==='close')close();
   else if(a==='plan')openPlan(false);
+  else if(a==='rtoggle'){repOpen=!repOpen;if(!repOpen)month=curPeriod(tab);try{localStorage.setItem('reels-rep',repOpen?'1':'0')}catch(_){}render()}
   else if(a==='newproj')openPlan(true);
   else if(a==='pdel'){const c=+b.dataset.cnt;if(b.dataset.sure){const id=$('#md').dataset.pid;close();delProj(id)}else{b.dataset.sure=1;b.textContent=c?`Точно? ${c} роликов и их файлы удалятся навсегда`:'Точно удалить?'}}
   else if(a==='parch'){const id=$('#md').dataset.pid;close();archProj(id,true)}
