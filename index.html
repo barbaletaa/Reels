@@ -19,7 +19,6 @@ COLOUR: белый / ночь, чернила, акцент проекта (Та
 TYPE: Manrope; LAYOUT: шапка с вкладками, напоминания, фильтры, сетка карточек */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111114);--ink:light-dark(#15151a,#f1f1f4);--mute:light-dark(#6b6b76,#9a9aa6);--line:light-dark(#e6e6ec,#2a2a31);--card:light-dark(#fff,#18181d);--soft:light-dark(#f4f4f7,#1f1f25);--ac:#ff4f2e;--warn:light-dark(#b4410f,#ff9a6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body.ramix{--ac:#3a5cff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -29,7 +28,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
 .st{font-size:13px;color:var(--mute)}
-.tabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:16px;margin:18px 0 4px;width:max-content;max-width:100%}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:16px;margin:18px 0 4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;white-space:nowrap}
+.tabrow{display:flex;gap:8px;align-items:center;margin:18px 0 4px}.tabrow .tabs{margin:0;flex:0 1 auto}.newp{flex:none;border-radius:14px;min-height:54px;color:var(--mute)}
 .tabs button{border:0;background:none;font-size:18px;font-weight:700;padding:0 22px}
 .tabs button[aria-selected=true]{background:var(--ac);color:#fff}
 .tabs small{font-weight:600;opacity:.75;margin-left:6px;font-size:13px}
@@ -73,24 +74,61 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0;font-weight:800;lett
 .del{margin-right:auto;color:var(--warn)}
 .hint{font-size:14px;color:var(--warn);margin:0}
 .log{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
-@media(max-width:600px){.stat{padding:10px 12px}.stat b{font-size:24px}.two{grid-template-columns:1fr}.add{margin-left:0;width:100%}.tabs{width:100%}.tabs button{flex:1}}
+@media(max-width:600px){.stat{padding:10px 12px}.stat b{font-size:24px}.two{grid-template-columns:1fr}.add{margin-left:0;width:100%}.tabrow .tabs{flex:1 1 auto}.tabs button{flex:1 0 auto;padding:0 14px;font-size:17px}.newp{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.report{background:var(--soft);border-radius:18px;padding:16px 18px;margin:18px 0;display:grid;gap:14px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rhead h2{margin:0;font-size:20px}
+.mon{display:flex;align-items:center;gap:6px}.mon button{min-height:40px;padding:0 14px}.mon b{min-width:128px;text-align:center}
+.prog{display:grid;gap:8px}
+.pline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pline .big{font-size:30px;font-weight:800;line-height:1}.pline .big small{font-size:16px;color:var(--mute);font-weight:600}
+.bar2{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.pnote{font-size:14px;color:var(--mute)}
+.rnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rnums div{background:var(--card);border-radius:12px;padding:10px 12px}.rnums b{display:block;font-size:24px;line-height:1.1}.rnums span{font-size:13px;color:var(--mute)}
+.mini{min-height:34px;font-size:13px;padding:0 12px;border-radius:10px}
+.search{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line);padding:0;min-height:0;width:100%}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .nm{position:absolute;left:0;right:0;bottom:0;font-size:11px;background:rgba(0,0,0,.6);color:#fff;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:600}
+.th .play{position:absolute;inset:0;display:grid;place-items:center}
+.th .play i{width:0;height:0;border-left:18px solid var(--ac);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.fx{position:absolute;top:4px;right:4px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:0;font-size:15px;line-height:30px}
+.addf{aspect-ratio:1;min-height:0;border-style:dashed;font-size:13px;color:var(--mute);width:100%}
+.up{font-size:13px;color:var(--mute)}
+.vw{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.vw[hidden],.reader[hidden]{display:none}
+.vw .vh{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff;gap:8px}
+.vw .vh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.vw .vh button{background:rgba(255,255,255,.16);color:#fff;border:0;flex:none}
+.vw .vb{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:env(safe-area-inset-bottom);color:#fff}
+.vw img,.vw video{max-width:100%;max-height:100%;object-fit:contain}
+.vw a{color:#fff;font-weight:700}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+.reader .rh{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) max(4vw,16px) 12px;border-bottom:1px solid var(--line)}
+.reader .rh h2{margin:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader .rh div{display:flex;gap:8px;flex:none}
+.reader .txt{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.reader .txt p{white-space:pre-wrap;font-size:19px;line-height:1.65;max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.reader textarea{flex:1;border:0;resize:none;padding:20px max(4vw,16px) 60px;font:19px/1.65 inherit;background:var(--bg);color:var(--ink);outline:none}
+.link{color:var(--ac);font-weight:700;text-decoration:none}
+@media(max-width:600px){.rnums b{font-size:20px}.mon b{min-width:104px}}
 </style>
 </head><body>
 <script>
 {
-
 const ST=['Сценарий','Съёмка назначена','Отснято','В монтаже','Reels получен','Согласовано','Выложено'];
 const NEXT=['Назначить съёмку','Отснято','Передать в монтаж','Reels получен','Согласовать','Выложено',''];
-const PJ=[['taya','Тая'],['ramix','Рамикс']];
+const DEFP=[{id:'taya',name:'Тая'},{id:'ramix',name:'Рамикс'}];
+const COLORS=['#ff4f2e','#3a5cff','#d6336c','#0e8f8a','#7048e8','#c47a00','#1c7ed6','#e8590c'];
 const LBL=['Сценарии','Съёмка назначена','Отснято','На монтаже','На согласовании','Готово к выкладке','Выложено'];
-const MF=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const M=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-let S={items:[]};try{const c=JSON.parse(localStorage.getItem('reels-cache'));if(c&&Array.isArray(c.items))S=c}catch(e){}
-let KEY='';try{KEY=localStorage.getItem('reels-key')||''}catch(e){}
-let Q=[];try{Q=JSON.parse(localStorage.getItem('reels-queue'))||[]}catch(e){}
-let tab='taya',filter='active',editId=null,busy=false;
-try{tab=localStorage.getItem('reels-tab')||'taya'}catch(e){}
+const MAXF=25*1024*1024,DREPO='reels-data';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -99,157 +137,283 @@ const today=()=>ymd(new Date());
 const fmt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return +dd+' '+M[m-1]};
 const days=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const uid=()=>Math.random().toString(36).slice(2,9);
+const okUrl=u=>/^https:\/\/\S+$/.test(u||'');
+const mb=n=>(n/1048576).toFixed(n<1048576?1:0)+' МБ';
+
+let S={items:[],plan:{},start:{},projects:DEFP.slice()};try{const c=JSON.parse(localStorage.getItem('reels-cache'));if(c&&Array.isArray(c.items))S={items:c.items,plan:c.plan||{},start:c.start||{},projects:Array.isArray(c.projects)&&c.projects.length?c.projects:DEFP.slice()}}catch(e){}
+let KEY='';try{KEY=localStorage.getItem('reels-key')||''}catch(e){}
+let Q=[];try{Q=JSON.parse(localStorage.getItem('reels-queue'))||[]}catch(e){}
+let tab='taya',filter='active',query='',editId=null,draft=null,busy=false,month='',uploading=0;
+try{tab=localStorage.getItem('reels-tab')||'taya'}catch(e){}
+const live=()=>{const l=S.projects.filter(p=>!p.archived);return l.length?l:S.projects};
+if(!live().some(p=>p.id===tab))tab=live()[0].id;
+let OWNER=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
+try{if(!OWNER)OWNER=localStorage.getItem('reels-owner')||''}catch(e){}
 const items=()=>S.items.filter(i=>i.pj===tab);
+const pname=id=>(S.projects.find(p=>p.id===id)||{name:'Проект'}).name;
+const pcolor=id=>{const k=S.projects.findIndex(p=>p.id===id);return COLORS[(k<0?0:k)%COLORS.length]};
+const startDay=pj=>Math.min(31,Math.max(1,+(S.start&&S.start[pj])||(pj==='ramix'?10:1)));
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const pStart=(y,m,sd)=>{while(m<0){m+=12;y--}while(m>11){m-=12;y++}return new Date(y,m,Math.min(sd,dim(y,m)))};
+function curPeriod(pj){const d=new Date(),sd=startDay(pj);let y=d.getFullYear(),m=d.getMonth();if(ymd(d)<ymd(pStart(y,m,sd))){m--;if(m<0){m=11;y--}}return y+'-'+pad(m+1)}
+function period(key,pj){const[y,m]=key.split('-').map(Number),sd=startDay(pj),a=pStart(y,m-1,sd),b=pStart(y,m,sd),e=new Date(b.getFullYear(),b.getMonth(),b.getDate()-1);
+  return{from:ymd(a),to:ymd(b),label:sd===1?MN[m-1]+' '+y:`${a.getDate()} ${M[a.getMonth()]} – ${e.getDate()} ${M[e.getMonth()]}${e.getFullYear()!==y?' '+e.getFullYear():''}`}}
+month=curPeriod(tab);
 const log=(it,t)=>{(it.log=it.log||[]).unshift({d:today(),t});it.log=it.log.slice(0,12)};
+const created=i=>i.created||((i.log||[]).length?i.log[i.log.length-1].d:'');
+const updDay=i=>i.upd?ymd(new Date(i.upd)):'';
+const logDay=(i,re)=>{const l=(i.log||[]).find(x=>re.test(x.t));return l?l.d:''};
+const pubDay=i=>i.pub||logDay(i,/^Выложено/)||updDay(i)||created(i);
+const shotDay=i=>i.shoot||logDay(i,/^Отснято/)||updDay(i)||created(i);
 
 document.body.insertAdjacentHTML('afterbegin',`<div class="wrap">
 <header><h1>Ролики</h1><span class="st" id="st"></span></header>
-<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tabrow"><div class="tabs" role="tablist" id="tabs"></div><button class="newp" data-a="newproj">+ Проект</button></div>
 <div class="alerts" id="alerts"></div>
+<section class="report" id="report"></section>
 <div class="stats" id="stats"></div>
-<div class="bar" id="bar"></div>
+<div class="bar"><h2 class="lh" id="lh"></h2><button class="add" data-a="new">+ Новый ролик</button></div>
+<div class="bar"><input class="search" id="q" type="search" placeholder="Поиск: название, сценарий, видеограф…" autocomplete="off"></div>
 <div class="grid" id="grid"></div></div>
-<div class="ov" id="ov" hidden><form class="md" id="md"></form></div>`);
+<div class="ov" id="ov" hidden><form class="md" id="md"></form></div>
+<div class="vw" id="vw" hidden><div class="vh"><span id="vwn"></span><button type="button" data-a="vclose">Закрыть</button></div><div class="vb" id="vwb"></div></div>
+<div class="reader" id="rd" hidden><div class="rh"><h2 id="rdt"></h2><div id="rdb"></div></div><div class="txt" id="rdx"></div></div>`);
 
 function setSt(t){$('#st').textContent=t}
 function keep(){try{localStorage.setItem('reels-cache',JSON.stringify(S));localStorage.setItem('reels-queue',JSON.stringify(Q))}catch(e){}}
-const DREPO='reels-data';
-let OWNER=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
-try{if(!OWNER)OWNER=localStorage.getItem('reels-owner')||''}catch(e){}
+
+/* ---------- GitHub ---------- */
 const authErr=()=>{const e=new Error('auth');e.auth=1;return e};
-async function gh(method,body){
-  const r=await fetch(`https://api.github.com/repos/${OWNER}/${DREPO}/contents/data.json`,{method,cache:'no-store',
-    headers:{Authorization:'Bearer '+KEY,Accept:'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
+async function gh(path,method,body,raw){
+  const url=`https://api.github.com/repos/${OWNER}/${DREPO}/contents/`+path.split('/').map(encodeURIComponent).join('/');
+  const r=await fetch(url,{method:method||'GET',cache:'no-store',headers:{Authorization:'Bearer '+KEY,Accept:raw?'application/vnd.github.raw':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
   if(r.status===401)throw authErr();
   return r;
 }
 function b64e(t){const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}
 function b64d(b){const s=atob(b.replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}
 async function readRemote(){
-  const r=await gh('GET');
-  if(r.status===404)return{items:{},sha:null};
+  const r=await gh('data.json');
+  if(r.status===404)return{items:{},plan:{},start:{},projects:null,sha:null};
   if(r.status===403)throw authErr();
   if(!r.ok)throw new Error('http');
   const j=await r.json();let d={};try{d=JSON.parse(b64d(j.content))}catch(e){}
-  return{items:d.items&&typeof d.items==='object'?d.items:{},sha:j.sha};
+  return{items:d.items&&typeof d.items==='object'?d.items:{},plan:d.plan&&typeof d.plan==='object'?d.plan:{},start:d.start&&typeof d.start==='object'?d.start:{},projects:Array.isArray(d.projects)?d.projects:null,sha:j.sha};
 }
-function apply(items,ops){for(const q of ops){if(q.op==='put'){const o=items[q.item.id];if(!o||(o.upd||0)<=(q.item.upd||0))items[q.item.id]=q.item}else if(q.op==='del')delete items[q.id]}}
-async function call(body){
-  if(body.op==='list')return{items:Object.values((await readRemote()).items)};
+function apply(d,ops){for(const q of ops){
+  if(q.op==='put'){const o=d.items[q.item.id];if(!o||(o.upd||0)<=(q.item.upd||0))d.items[q.item.id]=q.item}
+  else if(q.op==='del')delete d.items[q.id];
+  else if(q.op==='plan')d.plan[q.pj]=q.n;
+  else if(q.op==='cfg'){d.plan[q.pj]=q.n;(d.start=d.start||{})[q.pj]=q.sd}
+  else if(q.op==='proj'){d.projects=d.projects||DEFP.slice();const k=d.projects.findIndex(p=>p.id===q.p.id);if(k<0)d.projects.push(q.p);else d.projects[k]=q.p}
+  else if(q.op==='projdel'){d.projects=(d.projects||DEFP.slice()).filter(p=>p.id!==q.id)}
+}}
+async function call(write){
+  if(!write){const d=await readRemote();return{items:Object.values(d.items),plan:d.plan,start:d.start,projects:d.projects}}
   const ops=Q.slice();
   for(let n=0;n<4;n++){
-    const{items,sha}=await readRemote();apply(items,ops);
-    const r=await gh('PUT',{message:'Ролики: обновление',content:b64e(JSON.stringify({items})),...(sha?{sha}:{})});
-    if(r.ok){Q.splice(0,ops.length);return{items:Object.values(items)}}
+    const d=await readRemote();apply(d,ops);
+    const r=await gh('data.json','PUT',{message:'Ролики: обновление',content:b64e(JSON.stringify({items:d.items,plan:d.plan,start:d.start||{},projects:d.projects||DEFP})),...(d.sha?{sha:d.sha}:{})});
+    if(r.ok){Q.splice(0,ops.length);return{items:Object.values(d.items),plan:d.plan,start:d.start||{},projects:d.projects}}
     if(r.status===403)throw authErr();
     if(r.status===404){const e=new Error('repo');e.repo=1;throw e}
     if(r.status!==409&&r.status!==422)throw new Error('http');
   }
   throw new Error('busy');
 }
-function merge(list){
+function merge(d){
   const pend=new Set(Q.filter(q=>q.op==='put').map(q=>q.item.id)),gone=new Set(Q.filter(q=>q.op==='del').map(q=>q.id));
   const local=new Map(S.items.map(i=>[i.id,i]));
-  S.items=list.filter(i=>!gone.has(i.id)).map(i=>pend.has(i.id)?local.get(i.id)||i:i);
+  S.items=d.items.filter(i=>!gone.has(i.id)).map(i=>pend.has(i.id)?local.get(i.id)||i:i);
   for(const id of pend)if(!S.items.some(i=>i.id===id)&&local.get(id))S.items.push(local.get(id));
+  S.plan={...(d.plan||{})};S.start={...(d.start||{})};for(const q of Q){if(q.op==='plan')S.plan[q.pj]=q.n;if(q.op==='cfg'){S.plan[q.pj]=q.n;S.start[q.pj]=q.sd}}
+  const dp={projects:d.projects&&d.projects.length?d.projects.slice():DEFP.slice()};apply(dp,Q.filter(q=>q.op==='proj'||q.op==='projdel'));dp.items={};S.projects=dp.projects.length?dp.projects:DEFP.slice();
+  if(!live().some(p=>p.id===tab)){tab=live()[0].id;month=curPeriod(tab)}
 }
 async function sync(){
   if(busy||!KEY)return;busy=true;
   try{
-    if(Q.length){const d=await call({op:'put'});keep();merge(d.items)}
-    const d=await call({op:'list'});merge(d.items);keep();
+    if(Q.length){const d=await call(true);keep();merge(d)}
+    const d=await call(false);merge(d);keep();
     setSt('Сохранено · обновлено в '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}));
-    if($('#ov').hidden)render();
+    if($('#ov').hidden&&$('#rd').hidden)render();
   }catch(e){
     if(e.auth){KEY='';try{localStorage.removeItem('reels-key')}catch(_){}login('Ключ не подошёл или у него нет доступа к репозиторию '+DREPO+'.')}
-    else if(e.repo)setSt('Не найден репозиторий '+OWNER+'/'+DREPO+' или у ключа нет права записи')
+    else if(e.repo)setSt('Не найден репозиторий '+OWNER+'/'+DREPO+' или у ключа нет права записи');
     else setSt(Q.length?'Нет связи — '+Q.length+' изм. отправятся позже':'Нет связи — показываю сохранённое');
   }finally{busy=false;if(Q.length&&KEY)setTimeout(sync,5000)}
 }
-function put(it){it.upd=Date.now();delete it.sample;Q=Q.filter(q=>!(q.op==='put'&&q.item.id===it.id));Q.push({op:'put',item:it});keep();render();setSt('Сохраняю…');sync()}
-function remove(id){S.items=S.items.filter(x=>x.id!==id);Q=Q.filter(q=>!(q.op==='put'&&q.item.id===id));Q.push({op:'del',id});keep();render();sync()}
-function login(msg){
-  $('#md').dataset.kind='login';
-  $('#md').innerHTML=`<h2>Вход</h2><p class="st">Вставь ключ доступа (токен GitHub). Его нужно ввести один раз на этом телефоне.</p>${msg?`<p class="hint">${esc(msg)}</p>`:''}
-${location.hostname.endsWith('.github.io')?'':`<label>Имя аккаунта GitHub<input id="o" value="${esc(OWNER)}" required autocapitalize="off"></label>`}
-<label>Ключ доступа<input id="k" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
-<div class="row"><button class="go" type="submit" style="flex:none">Войти</button></div>`;
-  $('#ov').hidden=false;$('#k').focus();
-}
+function put(it){it.upd=Date.now();Q=Q.filter(q=>!(q.op==='put'&&q.item.id===it.id));Q.push({op:'put',item:JSON.parse(JSON.stringify(it))});keep();render();setSt('Сохраняю…');sync()}
+function remove(id){const it=S.items.find(x=>x.id===id);for(const f of (it&&it.files)||[])delFile(f);S.items=S.items.filter(x=>x.id!==id);Q=Q.filter(q=>!(q.op==='put'&&q.item.id===id));Q.push({op:'del',id});keep();render();sync()}
+function saveProj(p,n,sd){const k=S.projects.findIndex(x=>x.id===p.id);if(k<0)S.projects.push(p);else S.projects[k]=p;Q.push({op:'proj',p});setCfg(p.id,n,sd)}
+function archProj(id,on){const p=S.projects.find(x=>x.id===id);if(!p)return;const np={...p};if(on)np.archived=true;else delete np.archived;const k=S.projects.indexOf(p);S.projects[k]=np;Q.push({op:'proj',p:np});tab=on?live()[0].id:id;month=curPeriod(tab);keep();render();setSt('Сохраняю…');sync()}
+function delProj(id){for(const i of S.items.filter(x=>x.pj===id).map(x=>x.id))remove(i);S.projects=S.projects.filter(p=>p.id!==id);Q.push({op:'projdel',id});tab=live()[0].id;month=curPeriod(tab);keep();render();setSt('Сохраняю…');sync()}
+function setCfg(pj,n,sd){S.plan[pj]=n;S.start[pj]=sd;Q=Q.filter(q=>!((q.op==='plan'||q.op==='cfg')&&q.pj===pj));Q.push({op:'cfg',pj,n,sd});month=curPeriod(pj);keep();render();setSt('Сохраняю…');sync()}
 
+/* ---------- files ---------- */
+const blobs={};
+async function fileURL(f){
+  if(blobs[f.path])return blobs[f.path];
+  const r=await gh(f.path,'GET',null,true);if(!r.ok)throw new Error('file');
+  const b=await r.blob();return blobs[f.path]=URL.createObjectURL(new Blob([b],{type:f.type||b.type}));
+}
+function readB64(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(file)})}
+async function upload(file,id){
+  const safe=(file.name||'file').replace(/[^\wа-яё.\-]+/gi,'_').slice(-60);
+  const path=`files/${id}/${uid()}-${safe}`;
+  const r=await gh(path,'PUT',{message:'Файл: '+safe,content:await readB64(file)});
+  if(!r.ok)throw new Error('up');
+  const j=await r.json();
+  return{path,name:file.name||safe,type:file.type||'',size:file.size,sha:j.content&&j.content.sha};
+}
+async function delFile(f){try{if(f.sha)await gh(f.path,'DELETE',{message:'Удалён файл',sha:f.sha})}catch(e){}}
+const kind=f=>(f.type||'').startsWith('image/')?'img':(f.type||'').startsWith('video/')?'video':'doc';
+function syncFiles(){const real=S.items.find(x=>x.id===draft.id);if(real){real.files=draft.files.slice();put(real)}}
+function renderFiles(){
+  const box=$('#f-files');if(!box)return;
+  box.innerHTML=draft.files.map((f,k)=>`<div style="position:relative"><button type="button" class="th" data-a="view" data-k="${k}">${kind(f)==='img'?`<img alt="" data-p="${esc(f.path)}">`:kind(f)==='video'?'<span class="play"><i></i></span>':''}<span class="nm">${esc(f.name)}</span></button><button type="button" class="fx" data-a="fdel" data-k="${k}" aria-label="Удалить файл">✕</button></div>`).join('')
+   +`<button type="button" class="th addf" data-a="fadd">+ Фото, видео<br>или файл</button>`;
+  for(const img of box.querySelectorAll('img[data-p]')){const f=draft.files.find(x=>x.path===img.dataset.p);fileURL(f).then(u=>{img.src=u}).catch(()=>{})}
+  $('#f-up').textContent=uploading?`Загружаю файлов: ${uploading}…`:'';
+}
+async function addFiles(list){
+  const id=draft.id;
+  for(const file of list){
+    if(file.size>MAXF){$('#f-up').textContent=`«${file.name}» больше 25 МБ — для длинных видео лучше вставить ссылку в заметки.`;continue}
+    uploading++;renderFiles();
+    try{const f=await upload(file,id);if(draft&&draft.id===id){draft.files.push(f);syncFiles()}else{const real=S.items.find(x=>x.id===id);if(real){(real.files=real.files||[]).push(f);put(real)}}}
+    catch(e){if(e.auth){login('Ключ не подошёл.');return}const u=$('#f-up');if(u)u.textContent=`Не получилось загрузить «${file.name}». Проверь интернет и попробуй ещё раз.`}
+    finally{uploading--;if(draft&&draft.id===id)renderFiles()}
+  }
+}
+async function view(f){
+  $('#vwn').textContent=f.name;$('#vwb').textContent='Загружаю…';$('#vw').hidden=false;
+  try{
+    const u=await fileURL(f);const b=$('#vwb');b.innerHTML='';
+    if(kind(f)==='img'){const i=new Image();i.src=u;i.alt=f.name;b.append(i)}
+    else if(kind(f)==='video'){const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;v.autoplay=true;b.append(v)}
+    else{const a=document.createElement('a');a.href=u;a.download=f.name;a.textContent='Скачать «'+f.name+'» ('+mb(f.size||0)+')';b.append(a)}
+  }catch(e){$('#vwb').textContent='Не получилось открыть файл. Проверь интернет.'}
+}
+function closeView(){const v=$('#vwb video');if(v)v.pause();$('#vw').hidden=true;$('#vwb').innerHTML=''}
+
+/* ---------- scenario reader ---------- */
+let rdSave=null;
+function reader(title,text,mode,onSave){
+  rdSave=onSave;$('#rdt').textContent=title||'Сценарий';
+  if(mode==='edit'){
+    $('#rdx').innerHTML='<textarea id="rdta" placeholder="Текст сценария"></textarea>';$('#rdx').style.display='flex';
+    $('#rdta').value=text||'';$('#rdb').innerHTML='<button type="button" data-a="rclose">Отмена</button><button type="button" class="go" data-a="rsave" style="flex:none">Готово</button>';
+    $('#rd').hidden=false;$('#rdta').focus();
+  }else{
+    $('#rdx').style.display='';$('#rdx').innerHTML='<p></p>';$('#rdx p').textContent=text||'Сценарий пока пустой.';
+    $('#rdb').innerHTML=(onSave?'<button type="button" data-a="redit">Изменить</button>':'')+'<button type="button" class="go" data-a="rclose" style="flex:none">Закрыть</button>';
+    $('#rd').hidden=false;
+  }
+}
+function closeReader(){$('#rd').hidden=true;rdSave=null;if($('#ov').hidden)render()}
+
+/* ---------- render ---------- */
 function alerts(list){
   const t=today(),out=[];
   for(const i of list){
     if(i.stage===1&&i.shoot&&i.shoot<t)out.push([i,`Съёмка была ${fmt(i.shoot)}`,'Отметь: отснято или перенести',[['shot','Отснято'],['move','Перенести']]]);
     else if(i.stage===1&&i.shoot===t)out.push([i,'Съёмка сегодня',i.vid?'Видеограф: '+i.vid:'Видеограф не указан',[]]);
-    else if(i.stage===3){const s=(i.log||[]).find(l=>l.t.startsWith('Передан в монтаж'));const n=s?days(s.d,t):0;if(n>=5)out.push([i,`У монтажёра ${n} дн.`,i.editor||'',[]])}
+    else if(i.stage===3){const s=(i.log||[]).find(l=>l.t.startsWith('В монтаже')||l.t.startsWith('Передан в монтаж'));const n=s?days(s.d,t):0;if(n>=5)out.push([i,`У монтажёра ${n} дн.`,i.editor||'',[]])}
     else if(i.stage===4)out.push([i,'Reels получен — ждёт согласования','',[['next','Согласовать']]]);
     else if(i.stage===5&&i.pub&&i.pub<=t)out.push([i,i.pub<t?`Выкладка была запланирована на ${fmt(i.pub)}`:'Выкладка сегодня','',[['next','Выложено']]]);
   }
   return out;
 }
+function report(all){
+  const P=period(month,tab),inM=d=>!!d&&d>=P.from&&d<P.to;
+  const pub=all.filter(i=>i.stage===6&&inM(pubDay(i))).length,shot=all.filter(i=>i.stage>=2&&inM(shotDay(i))).length,scn=all.filter(i=>inM(created(i)||updDay(i))).length;
+  const plan=+(S.plan&&S.plan[tab])||0,pct=plan?Math.min(100,Math.round(pub/plan*100)):0,cur=month>=curPeriod(tab);
+  const note=!plan?'Задай план, чтобы видеть прогресс':pub>=plan?(pub>plan?`План выполнен, сверх плана: ${pub-plan}`:'План выполнен'):`${cur?'Осталось выложить':'Не хватило до плана'}: ${plan-pub}`;
+  $('#report').innerHTML=`<div class="rhead"><h2>Отчёт за период</h2><div class="mon"><button type="button" data-a="mprev" aria-label="Предыдущий месяц">‹</button><b>${P.label}</b><button type="button" data-a="mnext" aria-label="Следующий месяц">›</button></div></div>
+<div class="prog"><div class="pline"><span class="big">${pub}<small> ${plan?'из '+plan+' выложено':'выложено'}</small></span><button type="button" class="mini" data-a="plan">${plan?'План: '+plan:'Задать план'} · с ${startDay(tab)}-го · настройки</button></div>
+${plan?`<div class="bar2" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}<span class="pnote">${note}</span></div>
+<div class="rnums"><div><b>${scn}</b><span>Новых сценариев</span></div><div><b>${shot}</b><span>Отснято</span></div><div><b>${pub}</b><span>Выложено</span></div></div>`;
+}
 function render(){
-  document.body.className=tab;
+  document.body.style.setProperty('--ac',pcolor(tab));
   try{localStorage.setItem('reels-tab',tab)}catch(e){}
   const all=items(),t=today();
-  $('#tabs').innerHTML=PJ.map(([id,n])=>{const c=S.items.filter(i=>i.pj===id&&i.stage<6).length;return `<button role="tab" data-tab="${id}" aria-selected="${id===tab}">${n}<small>${c}</small></button>`}).join('');
-  const al=alerts(all);
-  $('#alerts').innerHTML=al.map(([i,h,s,b])=>`<div class="al"><div><b>${esc(i.title)}</b> · ${esc(h)}${s?`<br><span>${esc(s)}</span>`:''}</div><div class="btns">${b.map(([a,l])=>`<button data-a="${a}" data-id="${i.id}">${l}</button>`).join('')}<button data-a="edit" data-id="${i.id}">Открыть</button></div></div>`).join('');
+  $('#tabs').innerHTML=live().map(p=>{const c=S.items.filter(i=>i.pj===p.id&&i.stage<6).length;return `<button role="tab" data-tab="${esc(p.id)}" aria-selected="${p.id===tab}">${esc(p.name)}<small>${c}</small></button>`}).join('');
+  {const at=$('#tabs [aria-selected=true]');if(at){const T=$('#tabs');T.scrollLeft=Math.max(0,at.offsetLeft-T.clientWidth/2+at.offsetWidth/2)}}
+  $('#alerts').innerHTML=alerts(all).map(([i,h,s,b])=>`<div class="al"><div><b>${esc(i.title)}</b> · ${esc(h)}${s?`<br><span>${esc(s)}</span>`:''}</div><div class="btns">${b.map(([a,l])=>`<button data-a="${a}" data-id="${i.id}">${l}</button>`).join('')}<button data-a="edit" data-id="${i.id}">Открыть</button></div></div>`).join('');
+  report(all);
   const cnt=k=>all.filter(i=>i.stage===k).length;
-  const pubM=all.filter(i=>i.stage===6&&(i.log||[]).some(l=>l.t==='Выложено'&&l.d.slice(0,7)===t.slice(0,7))).length;
   const tiles=[['active','В работе',all.filter(i=>i.stage<6).length],...LBL.map((l,k)=>[String(k),l,cnt(k)]),['all','Всего роликов',all.length]];
-  $('#stats').innerHTML=tiles.map(([k,l,n])=>`<button class="stat" data-f="${k}" aria-pressed="${filter===k}"><b>${n}</b><span>${l}</span>${k==='6'?`<em>в ${MF[+t.slice(5,7)-1]}: ${pubM}</em>`:''}</button>`).join('');
+  $('#stats').innerHTML=tiles.map(([k,l,n])=>`<button class="stat" data-f="${k}" aria-pressed="${filter===k}"><b>${n}</b><span>${l}</span></button>`).join('');
   const ft=tiles.find(x=>x[0]===filter)||tiles[0];
-  $('#bar').innerHTML=`<h2 class="lh">${ft[1]} · ${ft[2]}</h2><button class="add" data-a="new">+ Новый ролик</button>`;
+  const qq=query.trim().toLowerCase();
   let list=all.filter(i=>filter==='all'?1:filter==='active'?i.stage<6:i.stage===+filter);
+  if(qq)list=all.filter(i=>[i.title,i.scn,i.vid,i.editor,i.note].join(' ').toLowerCase().includes(qq));
+  $('#lh').textContent=qq?`Найдено · ${list.length}`:`${ft[1]} · ${ft[2]}`;
   list.sort((a,b)=>a.stage-b.stage||(a.shoot||'9').localeCompare(b.shoot||'9'));
   $('#grid').innerHTML=list.length?list.map(i=>{
-    const late=i.stage===1&&i.shoot&&i.shoot<t;
+    const late=i.stage===1&&i.shoot&&i.shoot<t,nf=(i.files||[]).length;
     return `<article class="card${late?' late':''}">
-<div><span class="pill">${ST[i.stage]}</span>${i.sample?' <span class="sample">· пример</span>':''}<h3 data-a="edit" data-id="${i.id}">${esc(i.title)}</h3></div>
+<div><span class="pill">${ST[i.stage]}</span><h3 data-a="edit" data-id="${i.id}">${esc(i.title)}</h3></div>
 <div class="dots" title="${ST[i.stage]}">${ST.map((_,k)=>`<i class="${k<=i.stage?'on':''}"></i>`).join('')}</div>
 <dl class="meta">
 <dt>Видеограф</dt><dd>${esc(i.vid)||'—'}</dd>
 <dt>Съёмка</dt><dd class="${late?'warn':''}">${i.shoot?fmt(i.shoot):'—'}${i.moved?` · перенос ×${i.moved}`:''}${late?' · не отмечено':''}</dd>
 ${i.stage>=3||i.editor?`<dt>Монтаж</dt><dd>${esc(i.editor)||'—'}</dd>`:''}
-${i.pub?`<dt>Выкладка</dt><dd>${fmt(i.pub)}</dd>`:''}
+${i.pub?`<dt>${i.stage===6?'Выложено':'Выкладка'}</dt><dd>${fmt(i.pub)}${okUrl(i.url)?` · <a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">пост</a>`:''}</dd>`:''}
+${nf?`<dt>Файлы</dt><dd>${nf}</dd>`:''}
 </dl>
-<div class="act">${i.stage<6?`<button class="go" data-a="next" data-id="${i.id}">${NEXT[i.stage]} →</button>`:''}${i.stage===1?`<button data-a="move" data-id="${i.id}">Перенести</button>`:''}<button data-a="edit" data-id="${i.id}">Открыть</button></div>
-</article>`}).join(''):`<div class="empty">Здесь пока пусто.<br>Нажми «+ Новый ролик», чтобы записать сценарий.</div>`;
+<div class="act">${i.stage<6?`<button class="go" data-a="next" data-id="${i.id}">${NEXT[i.stage]} →</button>`:''}${i.stage===1?`<button data-a="move" data-id="${i.id}">Перенести</button>`:''}${i.scn?`<button data-a="read" data-id="${i.id}">Сценарий</button>`:''}<button data-a="edit" data-id="${i.id}">Открыть</button></div>
+</article>`}).join(''):`<div class="empty">${qq?'Ничего не нашлось.':'Здесь пока пусто.<br>Нажми «+ Новый ролик», чтобы записать сценарий.'}</div>`;
 }
 
+/* ---------- forms ---------- */
 function people(f){return [...new Set(items().map(i=>i[f]).filter(Boolean))]}
 function openEdit(id,preset,hint){
-  editId=id;const i=id?S.items.find(x=>x.id===id):{title:'',scn:'',vid:'',shoot:'',stage:0,editor:'',pub:'',note:'',log:[]};
-  const st=preset??i.stage;
-  $('#md').innerHTML=`<h2>${id?'Ролик':'Новый ролик'} · ${PJ.find(p=>p[0]===tab)[1]}</h2>
+  editId=id;const src=id?S.items.find(x=>x.id===id):null;
+  draft=src?JSON.parse(JSON.stringify(src)):{id:uid(),title:'',scn:'',vid:'',shoot:'',stage:0,editor:'',pub:'',url:'',note:'',files:[],log:[]};
+  draft.files=draft.files||[];const i=draft,st=preset??i.stage;
+  $('#md').dataset.kind='edit';
+  $('#md').innerHTML=`<h2>${id?'Ролик':'Новый ролик'} · ${esc(pname(tab))}</h2>
 ${hint?`<p class="hint">${esc(hint)}</p>`:''}
 <label>Название<input id="f-title" required value="${esc(i.title)}" placeholder="Например: 3 ошибки при…"></label>
-<label>Сценарий<textarea id="f-scn" placeholder="Текст или тезисы сценария">${esc(i.scn)}</textarea></label>
+<label><span class="lbl">Сценарий<button type="button" class="mini" data-a="expand">Развернуть</button></span><textarea id="f-scn" placeholder="Текст или тезисы сценария">${esc(i.scn)}</textarea></label>
 <div class="two"><label>Видеограф<input id="f-vid" list="dl-vid" value="${esc(i.vid)}"></label>
 <label>Дата съёмки<input id="f-shoot" type="date" value="${esc(i.shoot)}"></label></div>
 <div class="two"><label>Этап<select id="f-stage">${ST.map((s,k)=>`<option value="${k}"${k===st?' selected':''}>${s}</option>`).join('')}</select></label>
 <label>Кому передала в монтаж<input id="f-ed" list="dl-ed" value="${esc(i.editor)}"></label></div>
-<label>Дата выкладки<input id="f-pub" type="date" value="${esc(i.pub)}"></label>
+<div class="two"><label>Дата выкладки<input id="f-pub" type="date" value="${esc(i.pub)}"></label>
+<label>Ссылка на пост<input id="f-url" type="url" inputmode="url" placeholder="https://instagram.com/…" value="${esc(i.url)}"></label></div>
+${live().length>1?`<label>Проект<select id="f-pj">${live().map(p=>`<option value="${esc(p.id)}"${p.id===(src?src.pj:tab)?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`:''}
 <label>Заметки<textarea id="f-note">${esc(i.note)}</textarea></label>
+<div><span class="lbl" style="font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px">Файлы</span><div class="files" id="f-files"></div><p class="up" id="f-up"></p>
+<input type="file" id="f-file" accept="image/*,video/*,.pdf,.doc,.docx" multiple hidden></div>
 <datalist id="dl-vid">${people('vid').map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
 <datalist id="dl-ed">${[...new Set([...people('editor'),...people('vid')])].map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
 <p class="hint" id="f-err" hidden></p>
 ${i.log&&i.log.length?`<details><summary class="st">История</summary><ul class="log">${i.log.map(l=>`<li>${fmt(l.d)} — ${esc(l.t)}</li>`).join('')}</ul></details>`:''}
 <div class="row">${id?`<button type="button" class="del" data-a="del">Удалить</button>`:''}<button type="button" data-a="close">Отмена</button><button class="go" type="submit" style="flex:none">Сохранить</button></div>`;
-  $('#ov').hidden=false;$('#f-title').focus();
+  $('#ov').hidden=false;renderFiles();if(!id)$('#f-title').focus();
 }
 function submitEdit(){
-  const v=id=>$(id).value.trim(),stage=+$('#f-stage').value,ed=v('#f-ed');
-  const err=$('#f-err');
+  const v=id=>$(id).value.trim(),stage=+$('#f-stage').value,ed=v('#f-ed'),err=$('#f-err'),url=v('#f-url');
   if(stage>=3&&stage<6&&!ed){err.textContent='Укажи, кому передала в монтаж.';err.hidden=false;$('#f-ed').focus();return}
-  let i=S.items.find(x=>x.id===editId);
-  if(!i){i={id:uid(),pj:tab,moved:0,log:[]};S.items.push(i);log(i,'Создан')}
+  if(url&&!okUrl(url)){err.textContent='Ссылка должна начинаться с https://';err.hidden=false;$('#f-url').focus();return}
+  if(uploading){err.textContent='Подожди, файлы ещё загружаются.';err.hidden=false;return}
+  let i=S.items.find(x=>x.id===draft.id);
+  if(!i){i={id:draft.id,pj:tab,moved:0,log:[],created:today()};S.items.push(i);log(i,'Создан')}
   if(i.stage!==undefined&&i.stage!==stage)log(i,ST[stage]+(stage===3&&ed?': '+ed:''));
   if(i.editor&&ed&&i.editor!==ed&&stage>=3)log(i,'Монтаж передан: '+ed);
   if(i.shoot&&v('#f-shoot')&&i.shoot!==v('#f-shoot')&&stage===1){i.moved=(i.moved||0)+1;log(i,`Перенесено с ${fmt(i.shoot)} на ${fmt(v('#f-shoot'))}`)}
-  Object.assign(i,{title:v('#f-title'),scn:$('#f-scn').value,vid:v('#f-vid'),shoot:v('#f-shoot'),stage,editor:ed,pub:v('#f-pub'),note:$('#f-note').value});
-  close();put(i);
+  if($('#f-pj'))i.pj=$('#f-pj').value;
+  Object.assign(i,{title:v('#f-title'),scn:$('#f-scn').value,vid:v('#f-vid'),shoot:v('#f-shoot'),editor:ed,pub:v('#f-pub'),url,note:$('#f-note').value,files:draft.files.slice()});
+  setStage(i,stage);delete i.sample;close();put(i);
+}
+function setStage(i,to){
+  const t=today();i.stage=to;
+  if(to>=2&&(!i.shoot||i.shoot>t))i.shoot=t;
+  if(to===6&&(!i.pub||i.pub>t))i.pub=t;
 }
 function openMove(id){
   editId=id;const i=S.items.find(x=>x.id===id);
@@ -258,34 +422,80 @@ function openMove(id){
 <div class="row"><button type="button" data-a="close">Отмена</button><button class="go" type="submit" style="flex:none">Перенести</button></div>`;
   $('#md').dataset.kind='move';$('#ov').hidden=false;$('#m-d').focus();
 }
-function close(){$('#ov').hidden=true;$('#md').dataset.kind='';editId=null}
+function openPlan(isNew){
+  const p=isNew?{id:uid(),name:''}:S.projects.find(x=>x.id===tab)||{id:tab,name:pname(tab)};
+  const n=isNew?'':(+(S.plan&&S.plan[tab])||''),cnt=S.items.filter(i=>i.pj===p.id).length;
+  $('#md').dataset.pid=p.id;$('#md').dataset.isnew=isNew?'1':'';
+  $('#md').innerHTML=`<h2>${isNew?'Новый проект':'Настройки проекта'}</h2>
+<label>Название проекта<input id="p-name" required value="${esc(p.name)}" placeholder="Например: Кофейня на Ленина"></label>
+<label>Сколько роликов нужно выложить за период<input id="p-n" type="number" min="0" max="999" inputmode="numeric" value="${n}" placeholder="Можно задать позже"></label>
+${isNew?`<label>С какой даты начинаем работу<input id="p-date" type="date" value="${today()}"></label><p class="st">С этого числа будет считаться каждый отчётный период. Например, начали 15-го — период с 15-го по 14-е следующего месяца.</p>`
+:`<label>С какого числа начинается отчётный период<input id="p-d" type="number" min="1" max="31" inputmode="numeric" value="${startDay(tab)}"></label><p class="st">1 — с 1-го по последний день месяца, 10 — с 10-го по 9-е следующего. Если в месяце нет такого числа, период начнётся в его последний день.</p>`}
+<p class="hint" id="p-err" hidden></p>
+${isNew&&S.projects.some(x=>x.archived)?`<div><span class="lbl" style="font-size:14px;font-weight:600;color:var(--mute)">В архиве</span>${S.projects.filter(x=>x.archived).map(x=>`<div class="lbl" style="padding:6px 0"><span>${esc(x.name)}</span><button type="button" class="mini" data-a="punarch" data-pid="${esc(x.id)}">Вернуть</button></div>`).join('')}</div>`:''}
+${!isNew&&live().length>1?`<div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px"><span class="st">Если проект больше не нужен:</span><div class="row" style="justify-content:flex-start"><button type="button" data-a="parch">Убрать в архив</button><button type="button" class="del" style="margin-right:0" data-a="pdel" data-cnt="${cnt}">Удалить${cnt?' вместе с роликами ('+cnt+')':''}</button></div><span class="st">В архиве проект скрыт, но ролики и отчёты сохраняются — его можно вернуть через «+ Проект».</span></div>`:''}
+<div class="row"><button type="button" data-a="close">Отмена</button><button class="go" type="submit" style="flex:none">${isNew?'Создать':'Сохранить'}</button></div>`;
+  $('#md').dataset.kind='plan';$('#ov').hidden=false;$('#p-name').focus();
+}
+function login(msg){
+  $('#md').dataset.kind='login';
+  $('#md').innerHTML=`<h2>Вход</h2><p class="st">Вставь ключ доступа (токен GitHub). Его нужно ввести один раз на этом телефоне.</p>${msg?`<p class="hint">${esc(msg)}</p>`:''}
+${location.hostname.endsWith('.github.io')?'':`<label>Имя аккаунта GitHub<input id="o" value="${esc(OWNER)}" required autocapitalize="off"></label>`}
+<label>Ключ доступа<input id="k" autocomplete="current-password" autocapitalize="off" spellcheck="false" required></label>
+<div class="row"><button class="go" type="submit" style="flex:none">Войти</button></div>`;
+  $('#ov').hidden=false;$('#k').focus();
+}
+function close(){$('#ov').hidden=true;$('#md').dataset.kind='';editId=null;draft=null}
 function next(id){
   const i=S.items.find(x=>x.id===id),to=i.stage+1;
   if(to===1&&(!i.vid||!i.shoot))return openEdit(id,1,'Укажи видеографа и дату съёмки.');
   if(to===3&&!i.editor)return openEdit(id,3,'Кому передаёшь в монтаж?');
-  i.stage=to;log(i,ST[to]+(to===3?': '+i.editor:''));put(i);
+  setStage(i,to);log(i,ST[to]+(to===3?': '+i.editor:''));put(i);
 }
 
+/* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-tab],[data-f],[data-a]');if(!b)return;
-  if(b.dataset.tab){tab=b.dataset.tab;filter='active';return render()}
-  if(b.dataset.f){filter=b.dataset.f;return render()}
+  if(b.dataset.tab){tab=b.dataset.tab;filter='active';month=curPeriod(tab);return render()}
+  if(b.dataset.f){filter=b.dataset.f;query='';$('#q').value='';return render()}
   const a=b.dataset.a,id=b.dataset.id;
   if(a==='new')openEdit(null);
   else if(a==='edit')openEdit(id);
   else if(a==='next')next(id);
-  else if(a==='shot'){const i=S.items.find(x=>x.id===id);i.stage=2;log(i,'Отснято');put(i)}
+  else if(a==='shot'){const i=S.items.find(x=>x.id===id);setStage(i,2);log(i,'Отснято');put(i)}
   else if(a==='move')openMove(id);
   else if(a==='close')close();
-  else if(a==='del'){if(b.dataset.sure){const id=editId;close();remove(id)}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}
+  else if(a==='plan')openPlan(false);
+  else if(a==='newproj')openPlan(true);
+  else if(a==='pdel'){const c=+b.dataset.cnt;if(b.dataset.sure){const id=$('#md').dataset.pid;close();delProj(id)}else{b.dataset.sure=1;b.textContent=c?`Точно? ${c} роликов и их файлы удалятся навсегда`:'Точно удалить?'}}
+  else if(a==='parch'){const id=$('#md').dataset.pid;close();archProj(id,true)}
+  else if(a==='punarch'){const id=b.dataset.pid;close();archProj(id,false)}
+  else if(a==='mprev'||a==='mnext'){const[y,m]=month.split('-').map(Number),d=new Date(y,m-1+(a==='mnext'?1:-1),1);month=d.getFullYear()+'-'+pad(d.getMonth()+1);render()}
+  else if(a==='read'){const i=S.items.find(x=>x.id===id);reader(i.title,i.scn,'read',txt=>{i.scn=txt;put(i)})}
+  else if(a==='expand')reader($('#f-title').value||'Сценарий',$('#f-scn').value,'edit',txt=>{$('#f-scn').value=txt});
+  else if(a==='redit'){const f=rdSave;reader($('#rdt').textContent,$('#rdx p').textContent==='Сценарий пока пустой.'?'':$('#rdx p').textContent,'edit',f)}
+  else if(a==='rsave'){const f=rdSave,t=$('#rdta').value;closeReader();if(f)f(t)}
+  else if(a==='rclose')closeReader();
+  else if(a==='fadd')$('#f-file').click();
+  else if(a==='view')view(draft.files[+b.dataset.k]);
+  else if(a==='vclose')closeView();
+  else if(a==='fdel'){if(b.dataset.sure){const f=draft.files.splice(+b.dataset.k,1)[0];delFile(f);syncFiles();renderFiles()}else{b.dataset.sure=1;b.textContent='?';b.setAttribute('aria-label','Нажми ещё раз, чтобы удалить');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕'}},3000)}}
+  else if(a==='del'){if(b.dataset.sure){const i=editId;close();remove(i)}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}
 });
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'&&$('#md').dataset.kind!=='login')close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden&&$('#md').dataset.kind!=='login')close()});
+document.addEventListener('change',e=>{if(e.target.id==='f-file'&&e.target.files.length){addFiles([...e.target.files]);e.target.value=''}});
+$('#q').addEventListener('input',e=>{query=e.target.value;render()});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'&&$('#md').dataset.kind!=='login'&&$('#md').dataset.kind!=='edit')close()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#vw').hidden)closeView();else if(!$('#rd').hidden)closeReader();else if(!$('#ov').hidden&&$('#md').dataset.kind!=='login')close()});
 $('#md').addEventListener('submit',e=>{
-  e.preventDefault();
-  if($('#md').dataset.kind==='login'){KEY=$('#k').value.trim();if($('#o')){OWNER=$('#o').value.trim();try{localStorage.setItem('reels-owner',OWNER)}catch(_){}}try{localStorage.setItem('reels-key',KEY)}catch(_){}close();setSt('Подключаюсь…');sync();return}
-  if($('#md').dataset.kind==='move'){const i=S.items.find(x=>x.id===editId),d=$('#m-d').value,r=$('#m-r').value.trim();
-    if(!d)return;log(i,`Перенесено с ${fmt(i.shoot)||'—'} на ${fmt(d)}${r?' ('+r+')':''}`);i.shoot=d;i.moved=(i.moved||0)+1;close();put(i)}
+  e.preventDefault();const k=$('#md').dataset.kind;
+  if(k==='login'){KEY=$('#k').value.trim();if($('#o')){OWNER=$('#o').value.trim();try{localStorage.setItem('reels-owner',OWNER)}catch(_){}}try{localStorage.setItem('reels-key',KEY)}catch(_){}close();setSt('Подключаюсь…');sync()}
+  else if(k==='move'){const i=S.items.find(x=>x.id===editId),d=$('#m-d').value,r=$('#m-r').value.trim();if(!d)return;log(i,`Перенесено с ${fmt(i.shoot)||'—'} на ${fmt(d)}${r?' ('+r+')':''}`);i.shoot=d;i.moved=(i.moved||0)+1;close();put(i)}
+  else if(k==='plan'){
+    const name=$('#p-name').value.trim().slice(0,40),n=Math.max(0,Math.min(999,parseInt($('#p-n').value,10)||0)),isNew=$('#md').dataset.isnew==='1',id=$('#md').dataset.pid;
+    if(!name){const e2=$('#p-err');e2.textContent='Напиши название проекта.';e2.hidden=false;return}
+    const sd=isNew?(+(($('#p-date').value||today()).split('-')[2])||1):Math.max(1,Math.min(31,parseInt($('#p-d').value,10)||1));
+    close();if(isNew)tab=id;saveProj({id,name},n,sd);
+  }
   else submitEdit();
 });
 
@@ -295,7 +505,6 @@ setInterval(()=>{if(document.visibilityState==='visible')sync()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
 window.addEventListener('online',sync);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-
 }
 </script>
 </body></html>
