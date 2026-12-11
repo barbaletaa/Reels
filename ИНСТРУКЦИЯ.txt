@@ -1,0 +1,37 @@
+РОЛИКИ НА GITHUB — как запустить (один раз, ~10 минут)
+
+1. Зарегистрируйтесь на github.com.
+
+2. Репозиторий для приложения:
+   «+» вверху справа → New repository → имя: reels → Public → Create repository.
+   На странице репозитория: «uploading an existing file» → перетащите ВСЕ файлы из этой папки
+   (кроме этой инструкции) → Commit changes.
+
+3. Включите сайт:
+   В репозитории reels → Settings → Pages → Source: Deploy from a branch →
+   Branch: main, папка / (root) → Save. Через 1–2 минуты сайт будет по адресу
+   https://ВАШ-ЛОГИН.github.io/reels/
+
+4. Репозиторий для данных (закрытый):
+   «+» → New repository → имя: reels-data → Private → отметьте «Add a README file» → Create.
+
+5. Ключ доступа:
+   Аватар → Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+   Generate new token.
+   - Token name: ролики
+   - Expiration: самый долгий срок из доступных
+   - Repository access: Only select repositories → reels-data
+   - Permissions → Repository permissions → Contents: Read and write
+   → Generate token → скопируйте ключ (он показывается один раз, сохраните его).
+
+6. Откройте https://ВАШ-ЛОГИН.github.io/reels/ и вставьте ключ.
+   Марии отправьте ссылку и ключ — она вставит его у себя один раз.
+
+Установка на телефон:
+- iPhone: открыть ссылку в Safari → «Поделиться» → «На экран „Домой“».
+- Android: Chrome → меню ⋮ → «Установить приложение».
+
+Важно:
+- Ключ даёт доступ только к reels-data. Не публикуйте его. Если ключ утёк или закончился срок —
+  создайте новый (шаг 5) и введите его заново.
+- Каждое изменение сохраняется в reels-data как отдельная запись истории — это и есть резервная копия.
